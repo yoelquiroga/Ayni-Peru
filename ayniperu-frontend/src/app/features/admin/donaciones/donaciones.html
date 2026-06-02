@@ -1,0 +1,80 @@
+<!-- Contenedor principal -->
+<div class="page-container">
+  <!-- Header -->
+  <div class="page-header">
+    <div class="header-content">
+      <div class="header-text">
+        <h1>Gestión de Donaciones</h1>
+        <p>Visualiza todas las donaciones realizadas</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barra de búsqueda -->
+  <div class="search-container">
+    <input
+      type="text"
+      class="search-input"
+      placeholder="Buscar por tipo, voluntario o beneficiario..."
+      [(ngModel)]="searchTerm"
+      (input)="buscarDonacion()"
+    />
+  </div>
+
+  <!-- Contador -->
+  <div class="count-label">
+    <span>Total Donaciones ({{ donacionesFiltradas.length }})</span>
+  </div>
+
+  <!-- Loading spinner -->
+  <div *ngIf="loading" class="loading-container">
+    <div class="spinner"></div>
+    <p>Cargando donaciones...</p>
+  </div>
+
+  <!-- Tabla -->
+  <div *ngIf="!loading" class="table-container">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Tipo</th>
+          <th>Cantidad</th>
+          <th>Voluntario</th>
+          <th>Beneficiario</th>
+          <th>Descripción</th>
+          <th>Fecha</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let donacion of donacionesFiltradas" class="table-row">
+          <td>
+            <span 
+              class="badge"
+              [ngClass]="getTipoBadgeClass(donacion.tipo)"
+            >
+              {{ donacion.tipo }}
+            </span>
+          </td>
+          <td>
+            <span class="cantidad-text">
+              {{ donacion.cantidad }} {{ donacion.unidad }}
+            </span>
+          </td>
+          <td>{{ donacion.voluntarioNombre }}</td>
+          <td>{{ donacion.beneficiarioNombre }}</td>
+          <td>
+            <span class="descripcion-text">
+              {{ donacion.descripcion || 'Sin descripción' }}
+            </span>
+          </td>
+          <td>{{ donacion.fechaDonacion | date:'dd/MM/yyyy HH:mm' }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Mensaje cuando no hay resultados -->
+    <div *ngIf="donacionesFiltradas.length === 0" class="empty-state">
+      <p>No se encontraron donaciones</p>
+    </div>
+  </div>
+</div>

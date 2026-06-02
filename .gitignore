@@ -1,0 +1,10 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Sensitive data
+CREDENCIALES-AYNI PERU.txt
+BD_AyniPerú.txt
+
+# Duplicate logo in root (already in ayniperu-frontend/assets/)
+logo.png

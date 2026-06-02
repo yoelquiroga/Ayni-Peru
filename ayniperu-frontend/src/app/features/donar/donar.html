@@ -1,0 +1,75 @@
+<div class="donar-page">
+  <div class="container">
+    <!-- Botón Volver -->
+    <button (click)="volver()" class="btn-back">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+      Volver
+    </button>
+
+    <!-- Header -->
+    <div class="page-header">
+      <h1>Personas que Necesitan Tu Ayuda</h1>
+      <p class="subtitle">Conoce a quienes puedes apoyar con tus donaciones</p>
+    </div>
+
+    <!-- Loading -->
+    <div class="loading-container" *ngIf="loading">
+      <div class="spinner"></div>
+      <p>Cargando beneficiarios...</p>
+    </div>
+
+    <!-- Error -->
+    <div class="error-message" *ngIf="errorMessage && !loading">
+      <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="8" x2="12" y2="12"></line>
+        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+      </svg>
+      <h3>{{ errorMessage }}</h3>
+      <button (click)="cargarBeneficiarios()" class="btn-retry">Reintentar</button>
+    </div>
+
+    <!-- Grid de Beneficiarios -->
+    <div class="beneficiarios-grid" *ngIf="!loading && beneficiarios.length > 0">
+      <div class="beneficiario-card" *ngFor="let beneficiario of beneficiarios" (click)="verDetalle(beneficiario.id)">
+        <div class="card-image">
+          <img [src]="beneficiario.imagenUrl" [alt]="beneficiario.nombre">
+          <div class="card-overlay">
+            <button class="btn-ver-detalle">Ver Detalle</button>
+          </div>
+        </div>
+        
+        <div class="card-content">
+          <h3>{{ beneficiario.nombre }} {{ beneficiario.apellido }}</h3>
+          
+          <div class="info-row">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span>{{ beneficiario.direccion }}</span>
+          </div>
+
+          <div class="necesidades-badge">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+            {{ beneficiario.necesidades }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state" *ngIf="!loading && beneficiarios.length === 0">
+      <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+      </svg>
+      <h3>No hay beneficiarios disponibles</h3>
+      <p>En este momento no hay personas que necesiten ayuda. Vuelve pronto.</p>
+    </div>
+  </div>
+</div>

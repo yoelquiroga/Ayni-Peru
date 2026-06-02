@@ -1,0 +1,293 @@
+// NO usar @import, las variables ya están disponibles globalmente
+// en Angular 17+ si están configuradas en angular.json
+
+.configuracion-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+// ============================================
+// PAGE HEADER
+// ============================================
+
+.page-header {
+  margin-bottom: 2rem;
+
+  .header-content {
+    h1 {
+      font-size: 2rem;
+      color: #2d3748;
+      font-weight: 700;
+      margin: 0 0 0.5rem 0;
+    }
+
+    .subtitle {
+      color: #718096;
+      font-size: 1rem;
+      margin: 0;
+    }
+  }
+}
+
+// ============================================
+// ALERTS
+// ============================================
+
+.alert {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+  animation: slideDown 0.3s ease;
+
+  svg {
+    flex-shrink: 0;
+  }
+
+  &.alert-success {
+    background: #D1FAE5;
+    color: #065F46;
+    border: 1px solid #A7F3D0;
+
+    svg {
+      stroke: #059669;
+    }
+  }
+
+  &.alert-error {
+    background: #FEE2E2;
+    color: #991B1B;
+    border: 1px solid #FECACA;
+
+    svg {
+      stroke: #DC2626;
+    }
+  }
+}
+
+// ============================================
+// CONFIG CARD
+// ============================================
+
+.config-card {
+  background: white;
+  border-radius: 16px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e2e8f0;
+  transition: all 0.3s ease;
+
+  &:hover {
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid #e2e8f0;
+
+    .header-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      &.perfil-icon {
+        background: linear-gradient(135deg, #FED7AA, #FDBA74);
+
+        svg {
+          stroke: #B73A3A;
+        }
+      }
+
+      &.password-icon {
+        background: linear-gradient(135deg, #FFE5E5, #FFD1D1);
+
+        svg {
+          stroke: #B73A3A;
+        }
+      }
+    }
+
+    .header-text {
+      flex: 1;
+
+      h3 {
+        font-size: 1.25rem;
+        color: #2d3748;
+        font-weight: 700;
+        margin: 0 0 0.25rem 0;
+      }
+
+      p {
+        color: #718096;
+        font-size: 0.875rem;
+        margin: 0;
+      }
+    }
+  }
+}
+
+// ============================================
+// FORM STYLES
+// ============================================
+
+.config-form {
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .form-group {
+    margin-bottom: 1.5rem;
+
+    label {
+      display: block;
+      font-weight: 600;
+      color: #2d3748;
+      margin-bottom: 0.5rem;
+      font-size: 0.875rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.875rem 1rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      background: #f7fafc;
+
+      &:focus {
+        outline: none;
+        border-color: #B73A3A;
+        background: white;
+        box-shadow: 0 0 0 3px rgba(183, 58, 58, 0.1);
+      }
+
+      &::placeholder {
+        color: #a0aec0;
+      }
+
+      &.invalid {
+        border-color: #fc8181;
+        background: #fff5f5;
+
+        &:focus {
+          border-color: #fc8181;
+          box-shadow: 0 0 0 3px rgba(252, 129, 129, 0.1);
+        }
+      }
+    }
+
+    .error-message {
+      display: block;
+      color: #e53e3e;
+      font-size: 0.8rem;
+      margin-top: 0.5rem;
+      font-weight: 500;
+    }
+  }
+
+  .form-actions {
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid #e2e8f0;
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.875rem 2rem;
+      background: linear-gradient(135deg, #B73A3A 0%, #a02f2f 100%);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(183, 58, 58, 0.3);
+
+      svg {
+        flex-shrink: 0;
+      }
+
+      &:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(183, 58, 58, 0.4);
+      }
+
+      &:active:not(:disabled) {
+        transform: translateY(0);
+      }
+
+      &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+    }
+  }
+}
+
+// ============================================
+// ANIMATIONS
+// ============================================
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// ============================================
+// RESPONSIVE
+// ============================================
+
+@media (max-width: 768px) {
+  .configuracion-container {
+    padding: 1rem;
+  }
+
+  .config-card {
+    padding: 1.5rem;
+
+    .card-header {
+      .header-icon {
+        width: 48px;
+        height: 48px;
+      }
+
+      .header-text h3 {
+        font-size: 1.1rem;
+      }
+    }
+  }
+
+  .page-header .header-content h1 {
+    font-size: 1.5rem;
+  }
+}

@@ -1,0 +1,212 @@
+<!-- Backdrop del modal -->
+<div 
+  *ngIf="isOpen" 
+  class="modal-backdrop"
+  (click)="cerrar()"
+></div>
+
+<!-- Contenedor del modal -->
+<div 
+  *ngIf="isOpen" 
+  class="modal-container"
+>
+  <!-- Header del modal -->
+  <div class="modal-header">
+    <h2>{{ actividadId ? 'Editar Actividad' : 'Nueva Actividad' }}</h2>
+    <button 
+      type="button" 
+      class="btn-close"
+      (click)="cerrar()"
+      aria-label="Cerrar"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Loading spinner -->
+  <div *ngIf="loading" class="loading-overlay">
+    <div class="spinner"></div>
+    <p>Cargando...</p>
+  </div>
+
+  <!-- Mensaje de error -->
+  <div *ngIf="errorMessage" class="alert alert-error">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="10"></circle>
+      <line x1="12" y1="8" x2="12" y2="12"></line>
+      <line x1="12" y1="16" x2="12.01" y2="16"></line>
+    </svg>
+    {{ errorMessage }}
+  </div>
+
+  <!-- Formulario -->
+  <form [formGroup]="actividadForm" (ngSubmit)="guardar()">
+    <div class="modal-body">
+      <!-- Fila 1: Nombre -->
+      <div class="form-group">
+        <label for="nombre">Nombre de la Actividad <span class="required">*</span></label>
+        <input 
+          type="text" 
+          id="nombre"
+          formControlName="nombre"
+          [class.invalid]="nombreInvalido"
+          placeholder="Ej: Limpieza de Parque Central"
+          maxlength="100"
+        />
+        <span *ngIf="nombreInvalido" class="error-message">
+          El nombre es obligatorio (máx. 100 caracteres)
+        </span>
+      </div>
+
+      <!-- Fila 2: Categoría MEJORADA -->
+      <div class="form-group">
+        <label>Categoría <span class="required">*</span></label>
+        <div class="categoria-grid">
+          <div 
+            *ngFor="let cat of categorias" 
+            class="categoria-option"
+            [class.selected]="actividadForm.get('categoria')?.value === cat.value"
+            (click)="seleccionarCategoria(cat.value)"
+          >
+            <div class="categoria-icon" [innerHTML]="cat.icon"></div>
+            <span class="categoria-label">{{ cat.label }}</span>
+          </div>
+        </div>
+        <span *ngIf="categoriaInvalida" class="error-message">
+          La categoría es obligatoria
+        </span>
+      </div>
+
+      <!-- Fila 3: Estado (solo en modo edición) -->
+      <div class="form-group" *ngIf="modoEdicion">
+        <label for="estado">Estado</label>
+        <select 
+          id="estado"
+          formControlName="estado"
+        >
+          <option *ngFor="let est of estados" [value]="est">{{ est }}</option>
+        </select>
+      </div>
+
+      <!-- Fila 4: Fecha, Hora Inicio, Hora Fin -->
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fecha">Fecha <span class="required">*</span></label>
+          <input 
+            type="date" 
+            id="fecha"
+            formControlName="fecha"
+            [class.invalid]="fechaInvalida"
+          />
+          <span *ngIf="fechaInvalida" class="error-message">
+            La fecha es obligatoria
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label for="horaInicio">Hora Inicio <span class="required">*</span></label>
+          <input 
+            type="time" 
+            id="horaInicio"
+            formControlName="horaInicio"
+            [class.invalid]="horaInicioInvalida"
+          />
+          <span *ngIf="horaInicioInvalida" class="error-message">
+            La hora de inicio es obligatoria
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label for="horaFin">Hora Fin <span class="required">*</span></label>
+          <input 
+            type="time" 
+            id="horaFin"
+            formControlName="horaFin"
+            [class.invalid]="horaFinInvalida"
+          />
+          <span *ngIf="horaFinInvalida" class="error-message">
+            La hora de fin es obligatoria
+          </span>
+        </div>
+      </div>
+
+      <!-- Fila 5: Lugar -->
+      <div class="form-group">
+        <label for="lugar">Lugar <span class="required">*</span></label>
+        <input 
+          type="text" 
+          id="lugar"
+          formControlName="lugar"
+          [class.invalid]="lugarInvalido"
+          placeholder="Ej: Parque Central, Miraflores"
+          maxlength="200"
+        />
+        <span *ngIf="lugarInvalido" class="error-message">
+          El lugar es obligatorio (máx. 200 caracteres)
+        </span>
+      </div>
+
+      <!-- Fila 6: Descripción -->
+      <div class="form-group">
+        <label for="descripcion">Descripción</label>
+        <textarea 
+          id="descripcion"
+          formControlName="descripcion"
+          rows="4"
+          placeholder="Describe en qué consiste la actividad..."
+          maxlength="500"
+        ></textarea>
+      </div>
+
+      <!-- Fila 7: Cupos Totales -->
+      <div class="form-group">
+        <label for="cuposTotales">Cupos Totales <span class="required">*</span></label>
+        <input 
+          type="number" 
+          id="cuposTotales"
+          formControlName="cuposTotales"
+          [class.invalid]="cuposTotalesInvalido"
+          placeholder="10"
+          min="1"
+        />
+        <span *ngIf="cuposTotalesInvalido" class="error-message">
+          Los cupos totales son obligatorios (mínimo 1)
+        </span>
+      </div>
+
+      <!-- Fila 8: URL de Imagen -->
+      <div class="form-group">
+        <label for="imagenUrl">URL de Imagen</label>
+        <input 
+          type="text" 
+          id="imagenUrl"
+          formControlName="imagenUrl"
+          placeholder="https://ejemplo.com/imagen.jpg"
+        />
+        <small class="help-text">Opcional: URL de una imagen de la actividad</small>
+      </div>
+    </div>
+
+    <!-- Footer del modal -->
+    <div class="modal-footer">
+      <button 
+        type="button" 
+        class="btn btn-secondary"
+        (click)="cerrar()"
+        [disabled]="loading"
+      >
+        Cancelar
+      </button>
+      <button 
+        type="submit" 
+        class="btn btn-primary"
+        [disabled]="loading || actividadForm.invalid"
+      >
+        {{ actividadId ? 'Actualizar' : 'Crear' }}
+      </button>
+    </div>
+  </form>
+</div>

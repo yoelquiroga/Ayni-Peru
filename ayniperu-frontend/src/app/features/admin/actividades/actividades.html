@@ -1,0 +1,127 @@
+<!-- Contenedor principal -->
+<div class="page-container">
+  <!-- Header -->
+  <div class="page-header">
+    <div class="header-content">
+      <div class="header-text">
+        <h1>Gestión de Actividades</h1>
+        <p>Administra todas las actividades de voluntariado</p>
+      </div>
+      <button class="btn-new" (click)="nuevaActividad()">
+        <span class="icon">➕</span>
+        Nueva Actividad
+      </button>
+    </div>
+  </div>
+
+  <!-- Barra de búsqueda -->
+  <div class="search-container">
+    <input
+      type="text"
+      class="search-input"
+      placeholder="Buscar por nombre, categoría, lugar o estado..."
+      [(ngModel)]="searchTerm"
+      (input)="buscarActividad()"
+    />
+  </div>
+
+  <!-- Contador -->
+  <div class="count-label">
+    <span>Total Actividades ({{ actividadesFiltradas.length }})</span>
+  </div>
+
+  <!-- Loading spinner -->
+  <div *ngIf="loading" class="loading-container">
+    <div class="spinner"></div>
+    <p>Cargando actividades...</p>
+  </div>
+
+  <!-- Tabla -->
+  <div *ngIf="!loading" class="table-container">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Actividad</th>
+          <th>Categoría</th>
+          <th>Fecha</th>
+          <th>Lugar</th>
+          <th>Cupos</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let actividad of actividadesFiltradas" class="table-row">
+          <td>
+            <div class="actividad-info">
+              <div class="actividad-avatar">
+                <img *ngIf="actividad.imagenUrl" [src]="actividad.imagenUrl" alt="Imagen">
+                <span *ngIf="!actividad.imagenUrl">
+                  {{ actividad.nombre.charAt(0) }}
+                </span>
+              </div>
+              <span class="actividad-nombre">{{ actividad.nombre }}</span>
+            </div>
+          </td>
+          <td>
+            <span class="categoria-badge">{{ actividad.categoria }}</span>
+          </td>
+          <td>{{ actividad.fecha | date:'dd/MM/yyyy' }}</td>
+          <td>{{ actividad.lugar }}</td>
+          <td>
+            <span class="cupos-text">
+              {{ actividad.cuposDisponibles }} / {{ actividad.cuposTotales }}
+            </span>
+          </td>
+          <td>
+            <span 
+              class="badge"
+              [ngClass]="getEstadoBadgeClass(actividad.estado)"
+            >
+              {{ actividad.estado }}
+            </span>
+          </td>
+          <td>
+            <div class="actions">
+              <button 
+                class="btn-action btn-edit"
+                (click)="editarActividad(actividad.id)"
+                title="Editar"
+              >
+                📝
+              </button>
+              <button 
+                *ngIf="actividad.estado !== 'CANCELADA'"
+                class="btn-action btn-cancel"
+                (click)="cancelarActividad(actividad.id)"
+                title="Cancelar actividad"
+              >
+                ⛔
+              </button>
+              <button 
+                class="btn-action btn-delete"
+                (click)="eliminarActividad(actividad.id)"
+                title="Eliminar"
+              >
+                🗑️
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Mensaje cuando no hay resultados -->
+    <div *ngIf="actividadesFiltradas.length === 0" class="empty-state">
+      <p>No se encontraron actividades</p>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de Actividad -->
+<app-actividad-modal
+  [isOpen]="modalAbierto"
+  [actividadId]="actividadIdEditar"
+  (closeModal)="cerrarModal()"
+  (actividadGuardada)="onActividadGuardada()"
+></app-actividad-modal>

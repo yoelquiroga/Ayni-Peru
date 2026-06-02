@@ -1,0 +1,93 @@
+<div 
+  *ngIf="isOpen" 
+  class="modal-backdrop"
+  (click)="cerrar()"
+></div>
+
+<div 
+  *ngIf="isOpen" 
+  class="modal-container"
+>
+  <div class="modal-header">
+    <h2>{{ aliadoId ? 'Editar Aliado' : 'Nuevo Aliado' }}</h2>
+    <button 
+      type="button" 
+      class="btn-close"
+      (click)="cerrar()"
+      aria-label="Cerrar"
+    >
+      ✕
+    </button>
+  </div>
+
+  <div *ngIf="loading" class="loading-overlay">
+    <div class="spinner"></div>
+    <p>Cargando...</p>
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert-error">
+    {{ errorMessage }}
+  </div>
+
+  <form [formGroup]="aliadoForm" (ngSubmit)="guardar()">
+    <div class="modal-body">
+      <div class="form-group">
+        <label for="nombre">Nombre <span class="required">*</span></label>
+        <input 
+          type="text" 
+          id="nombre"
+          formControlName="nombre"
+          [class.invalid]="nombreInvalido"
+          placeholder="Ej: BCP"
+          maxlength="200"
+        />
+        <span *ngIf="nombreInvalido" class="error-message">
+          El nombre es obligatorio (máx. 200 caracteres)
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="logoUrl">URL del Logo <span class="required">*</span></label>
+        <input 
+          type="text" 
+          id="logoUrl"
+          formControlName="logoUrl"
+          [class.invalid]="logoUrlInvalido"
+          placeholder="https://ejemplo.com/logo.png"
+        />
+        <span *ngIf="logoUrlInvalido" class="error-message">
+          La URL del logo es obligatoria
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="sitioWeb">Sitio Web</label>
+        <input 
+          type="text" 
+          id="sitioWeb"
+          formControlName="sitioWeb"
+          placeholder="https://www.bcp.com.pe"
+        />
+        <small class="help-text">Opcional: Sitio web del aliado</small>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button 
+        type="button" 
+        class="btn btn-secondary"
+        (click)="cerrar()"
+        [disabled]="loading"
+      >
+        Cancelar
+      </button>
+      <button 
+        type="submit" 
+        class="btn btn-primary"
+        [disabled]="loading || aliadoForm.invalid"
+      >
+        {{ aliadoId ? 'Actualizar' : 'Crear' }}
+      </button>
+    </div>
+  </form>
+</div>

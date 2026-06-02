@@ -1,0 +1,183 @@
+<!-- Backdrop del modal -->
+<div 
+  *ngIf="isOpen" 
+  class="modal-backdrop"
+  (click)="cerrar()"
+></div>
+
+<!-- Contenedor del modal -->
+<div 
+  *ngIf="isOpen" 
+  class="modal-container"
+>
+  <!-- Header del modal -->
+  <div class="modal-header">
+    <h2>Editar Usuario</h2>
+    <button 
+      type="button" 
+      class="btn-close"
+      (click)="cerrar()"
+      aria-label="Cerrar"
+    >
+      ✕
+    </button>
+  </div>
+
+  <!-- Loading spinner -->
+  <div *ngIf="loading" class="loading-overlay">
+    <div class="spinner"></div>
+    <p>Cargando...</p>
+  </div>
+
+  <!-- Mensaje de error -->
+  <div *ngIf="errorMessage" class="alert alert-error">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Formulario -->
+  <form [formGroup]="usuarioForm" (ngSubmit)="guardar()">
+    <div class="modal-body">
+      <!-- Fila 1: Nombre y Apellido -->
+      <div class="form-row">
+        <div class="form-group">
+          <label for="nombre">Nombre <span class="required">*</span></label>
+          <input 
+            type="text" 
+            id="nombre"
+            formControlName="nombre"
+            [class.invalid]="nombreInvalido"
+            placeholder="Ingrese el nombre"
+          />
+          <span *ngIf="nombreInvalido" class="error-message">
+            El nombre es obligatorio (máx. 50 caracteres)
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label for="apellido">Apellido <span class="required">*</span></label>
+          <input 
+            type="text" 
+            id="apellido"
+            formControlName="apellido"
+            [class.invalid]="apellidoInvalido"
+            placeholder="Ingrese el apellido"
+          />
+          <span *ngIf="apellidoInvalido" class="error-message">
+            El apellido es obligatorio (máx. 50 caracteres)
+          </span>
+        </div>
+      </div>
+
+      <!-- Fila 2: DNI y Email -->
+      <div class="form-row">
+        <div class="form-group">
+          <label for="dni">DNI <span class="required">*</span></label>
+          <input 
+            type="text" 
+            id="dni"
+            formControlName="dni"
+            [class.invalid]="dniInvalido"
+            placeholder="12345678"
+            maxlength="8"
+          />
+          <span *ngIf="dniInvalido" class="error-message">
+            DNI debe tener exactamente 8 dígitos
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email <span class="required">*</span></label>
+          <input 
+            type="email" 
+            id="email"
+            formControlName="email"
+            [class.invalid]="emailInvalido"
+            placeholder="usuario@example.com"
+          />
+          <span *ngIf="emailInvalido" class="error-message">
+            Email debe ser válido
+          </span>
+        </div>
+      </div>
+
+      <!-- Fila 3: Teléfono y Dirección -->
+      <div class="form-row">
+        <div class="form-group">
+          <label for="telefono">Teléfono</label>
+          <input 
+            type="text" 
+            id="telefono"
+            formControlName="telefono"
+            placeholder="+51 999 888 777"
+            maxlength="15"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="direccion">Dirección</label>
+          <input 
+            type="text" 
+            id="direccion"
+            formControlName="direccion"
+            placeholder="Calle, distrito"
+            maxlength="200"
+          />
+        </div>
+      </div>
+
+      <!-- Fila 4: Habilidades -->
+      <div class="form-group">
+        <label for="habilidades">Habilidades</label>
+        <textarea 
+          id="habilidades"
+          formControlName="habilidades"
+          rows="3"
+          placeholder="Ej: Primeros auxilios, Logística"
+          maxlength="500"
+        ></textarea>
+      </div>
+
+      <!-- Fila 5: Experiencia -->
+      <div class="form-group">
+        <label for="experiencia">Experiencia</label>
+        <textarea 
+          id="experiencia"
+          formControlName="experiencia"
+          rows="3"
+          placeholder="Ej: 2 años en ONGs"
+          maxlength="500"
+        ></textarea>
+      </div>
+
+      <!-- Fila 6: Disponible -->
+      <div class="form-group">
+        <label class="checkbox-label">
+          <input 
+            type="checkbox" 
+            formControlName="disponible"
+          />
+          <span>Usuario disponible</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Footer del modal -->
+    <div class="modal-footer">
+      <button 
+        type="button" 
+        class="btn btn-secondary"
+        (click)="cerrar()"
+        [disabled]="loading"
+      >
+        Cancelar
+      </button>
+      <button 
+        type="submit" 
+        class="btn btn-primary"
+        [disabled]="loading || usuarioForm.invalid"
+      >
+        Actualizar
+      </button>
+    </div>
+  </form>
+</div>

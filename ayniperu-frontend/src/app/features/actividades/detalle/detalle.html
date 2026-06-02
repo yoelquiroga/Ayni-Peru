@@ -1,0 +1,154 @@
+<div class="detalle-page">
+  <!-- Loading -->
+  <div class="container" *ngIf="loading">
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>Cargando actividad...</p>
+    </div>
+  </div>
+
+  <!-- Error -->
+  <div class="container" *ngIf="errorMessage && !loading">
+    <div class="error-message">
+      <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="8" x2="12" y2="12"></line>
+        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+      </svg>
+      <h3>{{ errorMessage }}</h3>
+      <button (click)="volver()" class="btn-volver">Volver a Actividades</button>
+    </div>
+  </div>
+
+  <!-- Contenido -->
+  <div class="container" *ngIf="actividad && !loading">
+    <button (click)="volver()" class="btn-back">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+      Volver a Actividades
+    </button>
+
+    <div class="detalle-layout">
+      <div class="detalle-main">
+        <div class="actividad-imagen">
+          <img [src]="actividad.imagenUrl" [alt]="actividad.nombre">
+          <div class="badges">
+            <span class="badge-categoria">{{ actividad.categoria }}</span>
+            <span class="badge-estado" [ngClass]="getEstadoClass(actividad.estado)">
+              {{ getEstadoTexto(actividad.estado) }}
+            </span>
+          </div>
+        </div>
+
+        <h1 class="titulo">{{ actividad.nombre }}</h1>
+
+        <div class="info-cards-grid">
+          <div class="info-card-small">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <div>
+              <span class="label">Fecha</span>
+              <span class="value">{{ actividad.fecha }}</span>
+            </div>
+          </div>
+
+          <div class="info-card-small">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <div>
+              <span class="label">Lugar</span>
+              <span class="value">{{ actividad.lugar }}</span>
+            </div>
+          </div>
+
+          <div class="info-card-small">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <div>
+              <span class="label">Horario</span>
+              <span class="value">{{ actividad.horaInicio }} - {{ actividad.horaFin }}</span>
+            </div>
+          </div>
+
+          <div class="info-card-small">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+            <div>
+              <span class="label">Estado</span>
+              <span class="value">{{ getEstadoTexto(actividad.estado) }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="descripcion-section" *ngIf="actividad.descripcion">
+          <h3>Descripción</h3>
+          <p>{{ actividad.descripcion }}</p>
+        </div>
+
+        <div class="voluntarios-section">
+          <h3>Voluntarios Inscritos ({{ actividad.inscritos?.length || 0 }})</h3>
+          <div class="voluntarios-grid" *ngIf="actividad.inscritos && actividad.inscritos.length > 0">
+            <div class="voluntario-card" *ngFor="let voluntario of actividad.inscritos">
+              <div class="voluntario-avatar">{{ getIniciales(voluntario.nombre, voluntario.apellido) }}</div>
+              <span class="voluntario-nombre">{{ voluntario.nombre }} {{ voluntario.apellido }}</span>
+            </div>
+          </div>
+          <p *ngIf="!actividad.inscritos || actividad.inscritos.length === 0" style="color: #718096; text-align: center; padding: 1rem;">
+            Aún no hay voluntarios inscritos. ¡Sé el primero!
+          </p>
+        </div>
+      </div>
+
+      <div class="detalle-sidebar">
+        <div class="inscripcion-card">
+          <h2>Únete a esta actividad</h2>
+          <p class="inscritos-count">{{ actividad.inscritos?.length || 0 }} voluntarios inscritos</p>
+
+          <button 
+            *ngIf="isAuthenticated && actividad.estado === 'PENDIENTE' && !yaInscrito"
+            (click)="inscribirse()" 
+            class="btn-inscribirse-main"
+            [disabled]="inscribiendo">
+            <span *ngIf="!inscribiendo">Inscribirme</span>
+            <span *ngIf="inscribiendo">Inscribiendo...</span>
+          </button>
+
+          <button 
+            *ngIf="isAuthenticated && yaInscrito"
+            class="btn-inscribirse-main"
+            disabled
+            style="background: #48bb78; cursor: not-allowed;">
+            ✓ Ya estás inscrito
+          </button>
+
+          <div class="alert-login-card" *ngIf="!isAuthenticated">
+            <p>Debes iniciar sesión para inscribirte</p>
+          </div>
+
+          <div class="que-llevar">
+            <h4>¿Qué necesitas llevar?</h4>
+            <ul>
+              <li>Ropa cómoda y adecuada</li>
+              <li>Agua y protección solar</li>
+              <li>Actitud positiva y ganas de ayudar</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

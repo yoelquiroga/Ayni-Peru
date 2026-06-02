@@ -1,0 +1,151 @@
+<div class="home-container">
+  <!-- Banner Carrusel -->
+  <section class="banner-carousel">
+    <div 
+      *ngFor="let img of bannerImages; let i = index"
+      class="banner-slide"
+      [class.active]="i === bannerIndex">
+      <img [src]="img" alt="Banner AyniPerú">
+    </div>
+    <div class="banner-overlay">
+      <div class="banner-content">
+        <h1>{{ title }}</h1>
+        <p>Únete a miles de voluntarios que están transformando comunidades en todo el país.</p>
+        <div class="banner-buttons">
+          <button (click)="verActividades()" class="btn btn-primary">Ver Actividades</button>
+        </div>
+      </div>
+    </div>
+    <div class="banner-indicators">
+      <span 
+        *ngFor="let img of bannerImages; let i = index"
+        class="dot"
+        [class.active]="i === bannerIndex"
+        (click)="goToBanner(i)">
+      </span>
+    </div>
+  </section>
+
+  <!-- Cómo Funciona -->
+  <section class="como-funciona">
+    <h2>¿Cómo Funciona?</h2>
+    <div class="pasos">
+      <div class="paso">
+        <div class="paso-numero">1</div>
+        <h3>Regístrate</h3>
+        <p>Crea tu cuenta en menos de 2 minutos</p>
+      </div>
+      <div class="paso">
+        <div class="paso-numero">2</div>
+        <h3>Elige una actividad</h3>
+        <p>Encuentra la causa que más te inspire</p>
+      </div>
+      <div class="paso">
+        <div class="paso-numero">3</div>
+        <h3>¡Haz la diferencia!</h3>
+        <p>Participa y transforma tu comunidad</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Actividades Destacadas -->
+  <section class="actividades-destacadas">
+    <h2>Actividades Destacadas</h2>
+    
+    <!-- Filtros -->
+    <div class="filtros">
+      <button 
+        *ngFor="let categoria of categorias"
+        [class.active]="categoriaSeleccionada === categoria"
+        (click)="filtrarPorCategoria(categoria)"
+        class="filtro-btn">
+        {{ categoria }}
+      </button>
+    </div>
+
+    <!-- Grid de Actividades -->
+    <div class="actividades-grid">
+      <div *ngFor="let actividad of actividadesFiltradas" class="actividad-card">
+        <div class="actividad-imagen">
+          <img [src]="actividad.imagenUrl" [alt]="actividad.nombre">
+          <span class="badge-categoria" [class]="actividad.categoria.toLowerCase()">
+            {{ actividad.categoria }}
+          </span>
+        </div>
+        
+        <div class="actividad-contenido">
+          <h3>{{ actividad.nombre }}</h3>
+          
+          <div class="actividad-info">
+            <div class="info-item">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                <path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0zm0 14.5a6.5 6.5 0 1 1 0-13 6.5 6.5 0 0 1 0 13z"/>
+                <path d="M8 4a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 8 4z"/>
+              </svg>
+              <span>{{ actividad.fecha }}</span>
+            </div>
+            
+            <div class="info-item">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                <path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0zm0 14.5a6.5 6.5 0 1 1 0-13 6.5 6.5 0 0 1 0 13z"/>
+              </svg>
+              <span>{{ actividad.lugar }}</span>
+            </div>
+          </div>
+
+          <div class="actividad-acciones">
+            <a [routerLink]="['/actividades', actividad.id]" class="btn-ver-detalles">Ver Detalles</a>
+            <button class="btn-inscribirse" (click)="inscribirseActividad(actividad.id)">Inscribirme</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mensaje cuando no hay actividades -->
+    <div *ngIf="actividadesFiltradas.length === 0" class="no-actividades">
+      <p>No hay actividades disponibles en esta categoría.</p>
+    </div>
+  </section>
+
+  <!-- Partners/Aliados Slider -->
+  <section class="partners-section" *ngIf="partners.length > 0">
+    <h2>Nuestros Aliados Estratégicos</h2>
+    <p class="partners-subtitle">Organizaciones que confían en AyniPerú</p>
+    
+    <div class="partners-slider">
+      <button class="slider-btn prev" (click)="prevSlide()" [disabled]="currentSlide === 0">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+
+      <div class="partners-track" [style.transform]="'translateX(-' + (currentSlide * slideWidth) + '%)'">
+        <div class="partner-card" *ngFor="let partner of partners">
+          <div class="partner-logo">
+            <img [src]="partner.logoUrl" [alt]="partner.nombre">
+          </div>
+          <h4>{{ partner.nombre }}</h4>
+          <a *ngIf="partner.sitioWeb" [href]="partner.sitioWeb" target="_blank" class="partner-link">
+            Visitar sitio web
+          </a>
+        </div>
+      </div>
+
+      <button class="slider-btn next" (click)="nextSlide()" [disabled]="currentSlide >= maxSlides">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Indicadores del slider -->
+    <div class="slider-indicators" *ngIf="slideIndicators.length > 1">
+      <span 
+        *ngFor="let indicator of slideIndicators; let i = index"
+        class="indicator"
+        [class.active]="i === currentSlide"
+        (click)="goToSlide(i)">
+      </span>
+    </div>
+  </section>
+</div>

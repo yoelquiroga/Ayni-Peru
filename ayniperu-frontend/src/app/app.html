@@ -1,0 +1,8 @@
+<!-- Mostrar Navbar solo si NO estamos en rutas de admin -->
+<app-navbar *ngIf="!isAdminRoute()"></app-navbar>
+
+<!-- Contenido principal -->
+<router-outlet></router-outlet>
+
+<!-- Mostrar Footer solo si NO estamos en rutas de admin -->
+<app-footer *ngIf="!isAdminRoute()"></app-footer>

@@ -1,0 +1,92 @@
+<div class="actividades-page">
+  <!-- Header -->
+  <section class="page-header">
+    <div class="container">
+      <h1>Actividades y Campañas</h1>
+      <p>Únete a las actividades que están transformando comunidades en todo el país</p>
+    </div>
+  </section>
+
+ 
+
+  <!-- Loading -->
+  <div class="container" *ngIf="loading">
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>Cargando actividades...</p>
+    </div>
+  </div>
+
+  <!-- Error -->
+  <div class="container" *ngIf="errorMessage && !loading">
+    <div class="error-message">
+      <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="8" x2="12" y2="12"></line>
+        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+      </svg>
+      <h3>{{ errorMessage }}</h3>
+      <button (click)="cargarActividades()" class="btn-retry">Reintentar</button>
+    </div>
+  </div>
+
+  <!-- Grid de Actividades -->
+  <section class="actividades-grid" *ngIf="!loading && !errorMessage">
+    <div class="container">
+      <div class="grid" *ngIf="actividadesFiltradas.length > 0">
+        <div class="actividad-card" *ngFor="let actividad of actividadesFiltradas">
+          <div class="card-image">
+            <img [src]="actividad.imagenUrl" [alt]="actividad.nombre">
+            <span class="badge-categoria">{{ actividad.categoria }}</span>
+            <span class="badge-estado" [ngClass]="getEstadoClass(actividad.estado)">
+              {{ getEstadoTexto(actividad.estado) }}
+            </span>
+          </div>
+          
+          <div class="card-content">
+            <h3>{{ actividad.nombre }}</h3>
+            
+            <div class="card-info">
+              <div class="info-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                <span>{{ actividad.fecha }}</span>
+              </div>
+              
+              <div class="info-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <span>{{ actividad.lugar }}</span>
+              </div>
+            </div>
+            
+            <a [routerLink]="['/actividades', actividad.id]" class="btn-ver-detalle">
+              Ver Detalles
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sin resultados -->
+      <div class="sin-resultados" *ngIf="actividadesFiltradas.length === 0 && !loading">
+        <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.35-4.35"></path>
+        </svg>
+        <h3>No se encontraron actividades</h3>
+        <p>No hay actividades disponibles en la categoría "{{ categoriaSeleccionada }}"</p>
+        <button (click)="filtrarPorCategoria('Todas')" class="btn-ver-todas">Ver todas las actividades</button>
+      </div>
+    </div>
+  </section>
+</div>

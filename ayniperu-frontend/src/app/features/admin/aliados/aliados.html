@@ -1,0 +1,102 @@
+<div class="page-container">
+  <!-- Header -->
+  <div class="page-header">
+    <div class="header-left">
+      <h1>Empresas Aliadas</h1>
+      <p>Administra las empresas colaboradoras de la plataforma</p>
+    </div>
+    <button class="btn-new" (click)="nuevoAliado()">
+      ➕ Nuevo Aliado
+    </button>
+  </div>
+
+  <!-- Métricas -->
+  <div class="metrics">
+    <div class="metric-card">
+      <span class="metric-label">Total Aliados</span>
+      <span class="metric-value">{{ aliados.length }}</span>
+    </div>
+    <div class="metric-card">
+      <span class="metric-label">Activos</span>
+      <span class="metric-value activo">{{ contarActivos() }}</span>
+    </div>
+    <div class="metric-card">
+      <span class="metric-label">Inactivos</span>
+      <span class="metric-value inactivo">{{ contarInactivos() }}</span>
+    </div>
+  </div>
+
+  <!-- Búsqueda -->
+  <div class="search-container">
+    <input
+      type="text"
+      class="search-input"
+      placeholder="Buscar por nombre..."
+      [(ngModel)]="searchTerm"
+      (input)="buscarAliado()"
+    />
+  </div>
+
+  <!-- Label contador -->
+  <div class="section-label">
+    Todos los Aliados ({{ aliadosFiltrados.length }})
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading-container">
+    <div class="spinner"></div>
+    <p>Cargando aliados...</p>
+  </div>
+
+  <!-- Tabla -->
+  <div *ngIf="!loading" class="table-container">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Logo</th>
+          <th>Enlace</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let aliado of aliadosFiltrados">
+          <td>{{ aliado.nombre }}</td>
+          <td>{{ aliado.nombre }}</td>
+          <td>
+            <a [href]="aliado.sitioWeb" target="_blank" class="link">
+              {{ aliado.sitioWeb }}
+            </a>
+          </td>
+          <td>
+            <span class="badge" [class.activo]="aliado.activo" [class.inactivo]="!aliado.activo">
+              {{ aliado.activo ? 'Activo' : 'Inactivo' }}
+            </span>
+          </td>
+          <td>
+            <div class="actions">
+              <button class="btn-icon" (click)="editarAliado(aliado.id)" title="Editar">
+                🖊️
+              </button>
+              <button class="btn-icon" (click)="eliminarAliado(aliado.id)" title="Eliminar">
+                🗑️
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="aliadosFiltrados.length === 0" class="empty-state">
+      <p>No se encontraron aliados</p>
+    </div>
+  </div>
+</div>
+
+<app-aliado-modal
+  [isOpen]="modalAbierto"
+  [aliadoId]="aliadoIdEditar"
+  (closeModal)="cerrarModal()"
+  (aliadoGuardado)="onAliadoGuardado()"
+></app-aliado-modal>
